@@ -1,0 +1,44 @@
+{
+  "name": "verify-asmo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "theme:css": "node scripts/build-theme-css.mjs",
+    "predev": "npm run theme:css",
+    "dev": "vite",
+    "prebuild": "npm run theme:css",
+    "build": "vite build",
+    "lint": "oxlint",
+    "styles:check": "node scripts/check-styles.mjs",
+    "preview": "vite preview",
+    "deploy:preview": "npx vercel deploy",
+    "deploy": "npx vercel deploy --prod"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.87.0",
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
+    "shadcn": "^4.24.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+/* Colours, type scale, radius, sizes… generated from src/styles/theme.js (npm run theme:css). */
+@import "./styles/theme.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-body1 text-foreground antialiased;
+  }
+  h1 { @apply font-heading text-h1; }
+  h2 { @apply font-heading text-h2; }
+  h3 { @apply font-heading text-h3; }
+  h4 { @apply font-heading text-h4; }
+  h5 { @apply font-heading text-h5; }
+  h6 { @apply font-heading text-h6; }
+}
