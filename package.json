@@ -12,6 +12,9 @@
     "lint": "oxlint",
     "styles:check": "node scripts/check-styles.mjs",
     "preview": "vite preview",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "dev:api": "npx vercel dev",
+    "certs:import": "node --env-file-if-exists=.env scripts/import-certificates.mjs",
     "deploy:preview": "npx vercel deploy",
     "deploy": "npx vercel deploy --prod"
   },
@@ -22,6 +25,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.87.0",
+    "pg": "^8.23.1",
     "radix-ui": "^1.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
