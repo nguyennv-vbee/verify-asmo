@@ -25,7 +25,3 @@ dist-ssr
 
 # Vercel
 .vercel
-
-# Secrets and candidate data
-.env
-*.csv
