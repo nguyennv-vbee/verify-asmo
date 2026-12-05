@@ -20,7 +20,7 @@ Người tra cứu nhập **mã số in trên giấy khen** và **họ tên thí
 ```
 api/verify.js             Vercel Function: POST /api/verify
 api/_lib/verify-handler.js  Luồng xử lý (kiểm tra đầu vào, giới hạn số lần thử, so khớp)
-api/_lib/normalize.js     Chuẩn hóa mã và họ tên (bỏ dấu, khoảng trắng; giữ hoa/thường)
+api/_lib/normalize.js     Làm sạch đầu vào (chỉ cắt khoảng trắng đầu/cuối)
 api/_lib/db.js            Truy vấn Postgres
 db/schema.sql             Bảng certificates, verify_attempts
 scripts/import-certificates.mjs  Nạp danh sách giấy khen từ CSV
@@ -38,21 +38,21 @@ Content-Type: application/json
 | Trả về | Nghĩa |
 |---|---|
 | `200 { valid: true, certificate: { code, fullName, award, contest, issuedOn } }` | Mã và họ tên khớp |
-| `200 { valid: false, reason: "not_found" }` | Sai mã **hoặc** sai tên (không nói rõ cái nào, để không dò được mã) |
+| `200 { valid: false, reason: "not_found" }` | Mã **hoặc** tên không đúng từng ký tự (không nói rõ cái nào, để không dò được mã) |
 | `200 { valid: false, reason: "revoked" }` | Khớp nhưng giấy khen đã bị thu hồi |
 | `400 { error: "invalid_input" }` | Thiếu mã/tên, hoặc quá ngắn/dài |
 | `429 { error: "too_many_attempts" }` | Tra sai 10 lần trong 10 phút từ cùng một IP |
 
-Mã và họ tên **phải viết hoa/thường đúng như in trên giấy khen**. Mã không phân biệt dấu cách, gạch nối; họ tên không phân biệt dấu tiếng Việt, khoảng trắng thừa, nhưng phải đủ họ tên.
+Mã và họ tên **phải gõ đúng từng ký tự như in trên giấy khen**: chữ hoa/thường, dấu tiếng Việt, dấu cách, gạch nối. Sai một ký tự là không tra được. Chỉ bỏ qua khoảng trắng ở đầu và cuối ô nhập.
 
 **Cài đặt**
 
 1. Tạo một database Postgres (Neon, Supabase, Vercel Postgres…), chép `.env.example` thành `.env` rồi điền `DATABASE_URL` và `IP_HASH_SALT`. Đặt hai biến này trên Vercel nữa.
-2. Chuẩn bị file CSV (UTF-8) với dòng tiêu đề `code,full_name,award,contest,issued_on` (`issued_on` dạng `YYYY-MM-DD`; `contest`, `issued_on` có thể để trống).
+2. Chuẩn bị file CSV (UTF-8) với dòng tiêu đề `code,full_name,award,contest,issued_on` (`issued_on` dạng `YYYY-MM-DD`; `contest`, `issued_on` có thể để trống). `code` và `full_name` phải ghi **đúng từng ký tự như in trên giấy khen**, vì người tra cứu phải gõ khớp hoàn toàn.
 3. `npm run certs:import -- duong/dan/file.csv`: tự tạo bảng rồi nạp dữ liệu. Nạp lại file đã sửa sẽ cập nhật theo mã.
 4. `npm run dev:api` để chạy cả giao diện lẫn `/api` ở máy (`npm run dev` chỉ chạy giao diện).
 
-Thu hồi một giấy khen: `update certificates set revoked_at = now() where code = 'ASMO202600123';` (mã giữ nguyên hoa/thường, bỏ ký tự đặc biệt).
+Thu hồi một giấy khen: `update certificates set revoked_at = now() where code = 'ASMO-2026-00123';` (mã đúng như in trên giấy khen).
 
 File CSV và `.env` đã nằm trong `.gitignore`; không commit dữ liệu thí sinh.
 

@@ -2,10 +2,8 @@
 
 create table if not exists certificates (
   id              bigint generated always as identity primary key,
-  code            text not null unique,   -- normalized: letters and digits only, case as printed
-  code_display    text not null,          -- exactly as printed on the certificate
-  full_name       text not null,          -- exactly as printed, with diacritics
-  name_normalized text not null,          -- no diacritics, single spaces, case as printed
+  code            text not null unique,   -- exactly as printed on the certificate
+  full_name       text not null,          -- exactly as printed; lookups must match it character for character
   award           text not null,          -- e.g. "Huy chương Vàng"
   contest         text,                   -- e.g. "ASMO 2026 - Toán lớp 5"
   issued_on       date,

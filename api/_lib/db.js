@@ -6,13 +6,12 @@ const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 1 })
 
 export async function findByCode(code) {
   const { rows } = await pool.query(
-    `select code_display   as "codeDisplay",
-            full_name       as "fullName",
-            name_normalized as "nameNormalized",
+    `select code,
+            full_name  as "fullName",
             award,
             contest,
             to_char(issued_on, 'YYYY-MM-DD') as "issuedOn",
-            revoked_at      as "revokedAt"
+            revoked_at as "revokedAt"
        from certificates
       where code = $1`,
     [code],

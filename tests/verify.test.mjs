@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { normalizeCode, normalizeName } from '../api/_lib/normalize.js';
+import { clean } from '../api/_lib/normalize.js';
 import { MAX_FAILURES, createVerifyHandler } from '../api/_lib/verify-handler.js';
 
+const CODE = 'ASMO-2026-00123';
+const NAME = 'Nguyễn Văn Đức';
 const CERT = {
-  codeDisplay: 'ASMO-2026-00123',
-  fullName: 'Nguyễn Văn Đức',
-  nameNormalized: 'Nguyen Van Duc',
+  code: CODE,
+  fullName: NAME,
   award: 'Huy chương Vàng',
   contest: 'ASMO 2026',
   issuedOn: '2026-06-01',
@@ -16,7 +17,7 @@ const CERT = {
 function setup({ cert = CERT, failures = 0 } = {}) {
   const logged = [];
   const handler = createVerifyHandler({
-    findByCode: async (code) => (code === 'ASMO202600123' ? cert : null),
+    findByCode: async (code) => (code === CODE ? cert : null),
     countRecentFailures: async () => failures,
     logAttempt: async (a) => logged.push(a),
     hashIp: (ip) => `hash:${ip}`,
@@ -34,73 +35,74 @@ function setup({ cert = CERT, failures = 0 } = {}) {
   return { call, logged };
 }
 
-test('normalizeCode ignores spaces and punctuation but keeps case', () => {
-  assert.equal(normalizeCode(' ASMO-2026 / 00123 '), 'ASMO202600123');
-  assert.equal(normalizeCode('asmo-2026-00123'), 'asmo202600123');
-  assert.equal(normalizeCode('QĐ-12'), 'QD12');
-  assert.equal(normalizeCode(undefined), '');
+const NOT_FOUND = { valid: false, reason: 'not_found' };
+
+test('clean only trims the ends and unifies how diacritics are encoded', () => {
+  assert.equal(clean('  Nguyễn Văn Đức \n'), NAME);
+  assert.equal(clean(NAME.normalize('NFD')), NAME);
+  assert.equal(clean('Nguyễn  Văn Đức'), 'Nguyễn  Văn Đức');
+  assert.equal(clean('asmo-2026'), 'asmo-2026');
+  assert.equal(clean(42), '');
 });
 
-test('normalizeName ignores diacritics and extra spaces but keeps case', () => {
-  assert.equal(normalizeName('  Nguyễn  Văn Đức '), 'Nguyen Van Duc');
-  assert.equal(normalizeName('nguyễn văn đức'), 'nguyen van duc');
-  assert.equal(normalizeName(42), '');
-});
-
-test('matching code and name returns the certificate', async () => {
+test('code and name typed exactly as printed return the certificate', async () => {
   const { call, logged } = setup();
-  const res = await call({ code: 'ASMO 2026 00123', name: 'Nguyen  Van Duc' });
+  const res = await call({ code: CODE, name: NAME });
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.body, {
     valid: true,
     certificate: {
-      code: 'ASMO-2026-00123',
-      fullName: 'Nguyễn Văn Đức',
+      code: CODE,
+      fullName: NAME,
       award: 'Huy chương Vàng',
       contest: 'ASMO 2026',
       issuedOn: '2026-06-01',
     },
   });
-  assert.deepEqual(logged, [{ ipHash: 'hash:1.2.3.4', code: 'ASMO202600123', matched: true }]);
+  assert.deepEqual(logged, [{ ipHash: 'hash:1.2.3.4', code: CODE, matched: true }]);
+});
+
+test('spaces around the input and decomposed diacritics still match', async () => {
+  const { call } = setup();
+  const res = await call({ code: ` ${CODE} `, name: ` ${NAME.normalize('NFD')} ` });
+  assert.equal(res.body.valid, true);
+});
+
+test('any visible difference in the code does not match', async () => {
+  const { call } = setup();
+  for (const code of ['asmo-2026-00123', 'ASMO 2026 00123', 'ASMO202600123', 'ASMO-2026-0123', 'ASMO-2026 -00123']) {
+    const res = await call({ code, name: NAME });
+    assert.deepEqual(res.body, NOT_FOUND, code);
+  }
+});
+
+test('any visible difference in the name does not match', async () => {
+  const { call } = setup();
+  for (const name of ['Nguyen Van Duc', 'nguyễn văn đức', 'NGUYỄN VĂN ĐỨC', 'Nguyễn  Văn Đức', 'Nguyễn Văn', 'Nguyễn Văn Đưc', 'Trần Thị B']) {
+    const res = await call({ code: CODE, name });
+    assert.deepEqual(res.body, NOT_FOUND, name);
+  }
 });
 
 test('wrong name and unknown code give the same answer', async () => {
   const { call, logged } = setup();
-  const wrongName = await call({ code: 'ASMO-2026-00123', name: 'Trần Thị B' });
-  const wrongCode = await call({ code: 'ASMO-2026-99999', name: 'Nguyễn Văn Đức' });
-  assert.deepEqual(wrongName.body, { valid: false, reason: 'not_found' });
+  const wrongName = await call({ code: CODE, name: 'Trần Thị B' });
+  const wrongCode = await call({ code: 'ASMO-2026-99999', name: NAME });
+  assert.deepEqual(wrongName.body, NOT_FOUND);
   assert.deepEqual(wrongCode.body, wrongName.body);
   assert.equal(wrongCode.statusCode, wrongName.statusCode);
   assert.deepEqual(logged.map((a) => a.matched), [false, false]);
 });
 
-test('wrong capitalization of the code or the name does not match', async () => {
-  const { call } = setup();
-  for (const body of [
-    { code: 'asmo-2026-00123', name: 'Nguyễn Văn Đức' },
-    { code: 'ASMO-2026-00123', name: 'nguyễn văn đức' },
-    { code: 'ASMO-2026-00123', name: 'NGUYỄN VĂN ĐỨC' },
-  ]) {
-    const res = await call(body);
-    assert.deepEqual(res.body, { valid: false, reason: 'not_found' });
-  }
-});
-
-test('part of the name is not enough', async () => {
-  const { call } = setup();
-  const res = await call({ code: 'ASMO-2026-00123', name: 'Nguyễn Văn' });
-  assert.deepEqual(res.body, { valid: false, reason: 'not_found' });
-});
-
 test('a revoked certificate is reported as revoked, without its details', async () => {
   const { call } = setup({ cert: { ...CERT, revokedAt: new Date() } });
-  const res = await call({ code: 'ASMO-2026-00123', name: 'Nguyễn Văn Đức' });
+  const res = await call({ code: CODE, name: NAME });
   assert.deepEqual(res.body, { valid: false, reason: 'revoked' });
 });
 
 test('missing or malformed input is rejected before any lookup', async () => {
   const { call, logged } = setup();
-  for (const body of [undefined, {}, { code: 'ASMO-2026-00123' }, { code: 'ab', name: 'Nguyễn Văn Đức' }, { code: 123, name: [] }, '{not json']) {
+  for (const body of [undefined, {}, { code: CODE }, { code: 'ab', name: NAME }, { code: '    ', name: NAME }, { code: 123, name: [] }, '{not json']) {
     const res = await call(body);
     assert.equal(res.statusCode, 400);
     assert.deepEqual(res.body, { error: 'invalid_input' });
@@ -110,13 +112,13 @@ test('missing or malformed input is rejected before any lookup', async () => {
 
 test('a JSON string body is accepted', async () => {
   const { call } = setup();
-  const res = await call(JSON.stringify({ code: 'ASMO-2026-00123', name: 'Nguyễn Văn Đức' }));
+  const res = await call(JSON.stringify({ code: CODE, name: NAME }));
   assert.equal(res.body.valid, true);
 });
 
 test('too many failed attempts blocks even a correct lookup', async () => {
   const { call, logged } = setup({ failures: MAX_FAILURES });
-  const res = await call({ code: 'ASMO-2026-00123', name: 'Nguyễn Văn Đức' });
+  const res = await call({ code: CODE, name: NAME });
   assert.equal(res.statusCode, 429);
   assert.deepEqual(res.body, { error: 'too_many_attempts' });
   assert.equal(res.headers['Retry-After'], '600');

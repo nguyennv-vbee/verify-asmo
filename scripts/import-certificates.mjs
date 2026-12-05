@@ -3,10 +3,12 @@
 //
 // CSV header (UTF-8, comma separated): code,full_name,award,contest,issued_on
 //   contest and issued_on (YYYY-MM-DD) may be empty.
+// code and full_name must be written exactly as printed on the certificate (capitalization,
+// diacritics, spaces, dashes): lookups have to match them character for character.
 // Rows whose code already exists are updated, so the file can be re-imported after a fix.
 import { readFile } from 'node:fs/promises';
 import pg from 'pg';
-import { normalizeCode, normalizeName } from '../api/_lib/normalize.js';
+import { clean } from '../api/_lib/normalize.js';
 
 const REQUIRED = ['code', 'full_name', 'award'];
 
@@ -63,17 +65,18 @@ const seen = new Map();
 lines.forEach((line, i) => {
   const lineNo = i + 2;
   const r = Object.fromEntries(columns.map((c, j) => [c, (line[j] ?? '').trim()]));
-  const code = normalizeCode(r.code);
-  const name = normalizeName(r.full_name);
+  const code = clean(r.code);
+  const name = clean(r.full_name);
   if (code.length < 4) errors.push(`line ${lineNo}: code "${r.code}" is too short`);
   else if (seen.has(code)) errors.push(`line ${lineNo}: code "${r.code}" repeats line ${seen.get(code)}`);
   if (name.length < 2) errors.push(`line ${lineNo}: full_name "${r.full_name}" is empty`);
+  else if (/\s{2,}/.test(name)) errors.push(`line ${lineNo}: full_name "${r.full_name}" has a double space`);
   if (!r.award) errors.push(`line ${lineNo}: award is empty`);
   if (r.issued_on && !/^\d{4}-\d{2}-\d{2}$/.test(r.issued_on)) {
     errors.push(`line ${lineNo}: issued_on "${r.issued_on}" must be YYYY-MM-DD`);
   }
   seen.set(code, lineNo);
-  records.push([code, r.code, r.full_name, name, r.award, r.contest || null, r.issued_on || null]);
+  records.push([code, name, r.award, r.contest || null, r.issued_on || null]);
 });
 
 if (errors.length) {
@@ -88,12 +91,10 @@ try {
   await client.query('begin');
   for (const values of records) {
     await client.query(
-      `insert into certificates (code, code_display, full_name, name_normalized, award, contest, issued_on)
-       values ($1, $2, $3, $4, $5, $6, $7)
+      `insert into certificates (code, full_name, award, contest, issued_on)
+       values ($1, $2, $3, $4, $5)
        on conflict (code) do update set
-         code_display = excluded.code_display,
          full_name = excluded.full_name,
-         name_normalized = excluded.name_normalized,
          award = excluded.award,
          contest = excluded.contest,
          issued_on = excluded.issued_on`,

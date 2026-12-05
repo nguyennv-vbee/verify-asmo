@@ -1,4 +1,4 @@
-import { normalizeCode, normalizeName } from './normalize.js';
+import { clean } from './normalize.js';
 
 // A client that fails this many lookups inside the window is blocked until it ends.
 // This is what stops someone from guessing codes or names in bulk.
@@ -26,7 +26,7 @@ const readBody = (req) => {
  * POST /api/verify  { code, name }
  *
  * 200 { valid: true,  certificate: { code, fullName, award, contest, issuedOn } }
- * 200 { valid: false, reason: 'not_found' }   wrong code OR wrong name (never says which)
+ * 200 { valid: false, reason: 'not_found' }   code or name not typed exactly as printed (never says which)
  * 200 { valid: false, reason: 'revoked' }     code + name match, but the certificate was withdrawn
  * 400 { error: 'invalid_input' }
  * 405 { error: 'method_not_allowed' }
@@ -44,8 +44,8 @@ export function createVerifyHandler({ findByCode, countRecentFailures, logAttemp
     }
 
     const body = readBody(req);
-    const code = normalizeCode(body.code);
-    const name = normalizeName(body.name);
+    const code = clean(body.code);
+    const name = clean(body.name);
     const inRange = (s, { min, max }) => s.length >= min && s.length <= max;
     if (!inRange(code, CODE_LENGTH) || !inRange(name, NAME_LENGTH)) {
       return res.status(400).json({ error: 'invalid_input' });
@@ -58,7 +58,8 @@ export function createVerifyHandler({ findByCode, countRecentFailures, logAttemp
     }
 
     const cert = await findByCode(code);
-    const matched = Boolean(cert) && cert.nameNormalized === name;
+    // Exact comparison: case, diacritics, spaces and punctuation all count.
+    const matched = Boolean(cert) && cert.fullName === name;
     await logAttempt({ ipHash, code, matched });
 
     if (!matched) return res.status(200).json({ valid: false, reason: 'not_found' });
@@ -67,7 +68,7 @@ export function createVerifyHandler({ findByCode, countRecentFailures, logAttemp
     return res.status(200).json({
       valid: true,
       certificate: {
-        code: cert.codeDisplay,
+        code: cert.code,
         fullName: cert.fullName,
         award: cert.award,
         contest: cert.contest,
