@@ -227,7 +227,7 @@ const listJsx = (d) => readdirSync(d).flatMap((f) => {
   return statSync(p).isDirectory() ? listJsx(p) : /\.(jsx?|css)$/.test(f) ? [p] : [];
 });
 const hardCoded = listJsx('src')
-  .filter((f) => !f.startsWith(DIR))
+  .filter((f) => !f.startsWith(path.normalize(DIR)))
   .flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/#[0-9a-f]{3,8}\b(?![-\w])|rgba?\(|\[\d+px\]|\b\d+px\b/gi)].map((m) => `${f}: ${m[0]}`));
 check('Components', 'no hard-coded colour/px outside src/styles', hardCoded.length === 0, hardCoded.join('; '));
 

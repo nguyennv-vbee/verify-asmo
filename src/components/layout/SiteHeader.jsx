@@ -4,7 +4,7 @@ import { ROUTES } from '@/constants/routes';
 import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
-  { to: ROUTES.HOME, label: 'Trang chủ', end: true },
+  { to: ROUTES.HOME, label: 'Tra cứu', end: true },
   { to: ROUTES.STYLE_GUIDE, label: 'Style guide' },
 ];
 
