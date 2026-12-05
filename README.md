@@ -13,6 +13,14 @@ Vite + React (JavaScript) + Tailwind CSS v4 + shadcn/ui (Radix).
 | `npm run theme:css` | Sinh `src/styles/theme.css` từ `src/styles/theme.js` |
 | `npm run styles:check` | Kiểm tra hệ thống style: định dạng, contrast WCAG AA, kích thước, theme |
 
+## Trang tra cứu giấy khen
+
+Trang chủ (`/`) là trang tra cứu: nhập **mã số in trên giấy khen** và **họ tên thí sinh**, phải gõ đúng từng ký tự (chữ hoa/thường, dấu tiếng Việt, gạch nối).
+
+**Chưa có backend.** Tra cứu chạy trong trình duyệt với dữ liệu giả ở `src/services/certificates.js`. Khi có API thật, thay phần thân `verifyCertificate()` và xóa `DEMO_CERTIFICATES` cùng khối "Dữ liệu demo" (`src/components/verify/DemoData.jsx`).
+
+Hồ sơ thiết kế nằm ở `design/` (quy tắc dùng style, danh sách component, review, ảnh chụp).
+
 ## Cấu trúc
 
 ```
@@ -24,14 +32,15 @@ src/
     theme.css        SINH TỰ ĐỘNG từ theme.js, không sửa tay
   components/
     ui/              Component shadcn (button, input…), đã nối vào token
-    common/          Component dùng chung (Container, Section)
+    common/          Component dùng chung (Container, Section, Field)
+    verify/          Các khối của trang tra cứu
     layout/          Header, footer
   layouts/           Layout của route (MainLayout)
-  pages/             Mỗi trang một file (HomePage, StyleGuidePage, NotFoundPage)
+  pages/             Mỗi trang một file (VerifyPage, StyleGuidePage, NotFoundPage)
   routes/            Cấu hình react-router
   constants/         Hằng số (ROUTES…)
   hooks/             Custom hooks
-  services/          Gọi API
+  services/          Gọi API (hiện là dữ liệu demo)
   lib/utils.js       cn(): gộp class, đã biết các thang tùy chỉnh của theme
   assets/            Ảnh, icon
 scripts/             Sinh theme.css và kiểm tra style
