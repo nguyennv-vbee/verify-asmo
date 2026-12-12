@@ -2,10 +2,8 @@ import { LoaderCircle, Search } from 'lucide-react';
 import Field from '@/components/common/Field';
 import { Button } from '@/components/ui/button';
 
-/** The two lookup fields. State lives in the page so the demo list can fill them in. */
-function VerifyForm({ values, errors, loading, onChange, onSubmit, codeRef, nameRef }) {
-  const set = (key) => (event) => onChange({ ...values, [key]: event.target.value });
-
+/** Lookup form: certificate code + optional Cloudflare Turnstile captcha. */
+function VerifyForm({ code, errors, loading, captcha, onChange, onSubmit, codeRef }) {
   return (
     <form
       noValidate
@@ -15,34 +13,35 @@ function VerifyForm({ values, errors, loading, onChange, onSubmit, codeRef, name
       <Field
         ref={codeRef}
         label="Mã số giấy khen"
-        hint="Gõ đúng như in trên giấy khen, kể cả chữ hoa và dấu gạch nối."
+        hint="Ví dụ: AS26-482-907. Không phân biệt chữ hoa/thường, giữ nguyên dấu gạch nối."
         error={errors.code}
         size="lg"
         name="code"
-        value={values.code}
-        onChange={set('code')}
-        placeholder="Ví dụ: ASMO-2026-00123"
+        value={code}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder="Ví dụ: AS26-482-907"
+        maxLength={40}
         className="[&_input]:font-mono"
         autoComplete="off"
-        autoCapitalize="off"
+        autoCapitalize="characters"
         autoCorrect="off"
         spellCheck={false}
       />
-      <Field
-        ref={nameRef}
-        label="Họ và tên thí sinh"
-        hint="Gõ đủ họ tên, có dấu tiếng Việt, đúng chữ hoa chữ thường."
-        error={errors.name}
-        size="lg"
-        name="name"
-        value={values.name}
-        onChange={set('name')}
-        placeholder="Ví dụ: Nguyễn Văn Đức"
-        autoComplete="off"
-        autoCorrect="off"
-        spellCheck={false}
-      />
-      <Button type="submit" size="lg" disabled={loading} className="w-full">
+
+      {captcha.enabled && (
+        <div className="flex flex-col gap-2">
+          <span className="text-label text-foreground">Xác minh bạn không phải máy</span>
+          {/* Reserved height so the widget loading in does not shift the submit button. */}
+          <div ref={captcha.containerRef} className="min-h-16" />
+          {(captcha.failed || errors.captcha) && (
+            <p role="alert" className="text-body2 text-error-text">
+              {errors.captcha ?? 'Không tải được captcha. Kiểm tra mạng rồi tải lại trang.'}
+            </p>
+          )}
+        </div>
+      )}
+
+      <Button type="submit" size="lg" disabled={loading || !captcha.ready} className="w-full">
         {loading ? <LoaderCircle className="animate-spin motion-reduce:animate-none" /> : <Search />}
         {loading ? 'Đang tra cứu…' : 'Tra cứu'}
       </Button>

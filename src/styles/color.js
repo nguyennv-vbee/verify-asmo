@@ -1,9 +1,17 @@
 const COLOR = {
   // Brand
-  primary: '#FFD60A',
-  primaryHover: '#FFDB27',
-  primary40: 'rgba(255, 214, 10, 0.4)',
-  secondary: '#1E164E',
+  primary: '#213F9A',
+  primaryHover: '#1E398B',
+  primary40: 'rgba(33, 63, 154, 0.4)',
+  secondary: '#00387A',
+
+  // Brand blue ramp, lightest (highlight) to darkest (bottom-right edge)
+  blueLightest: '#B8E2F9',
+  blueBright: '#00A3D9',
+  blueMedium: '#0090CF',
+  blueMid: '#006EAD',
+  blueDark: '#004A89',
+  blueDarkest: '#00387A',
 
   // Surfaces
   white: '#FFFFFF',
@@ -32,7 +40,7 @@ const COLOR = {
   backgroundDisabled: 'rgba(0, 0, 0, 0.08)',
   textDisabled: 'rgba(0, 0, 0, 0.48)',
   borderDisabled: 'rgba(0, 0, 0, 0.16)',
-  focusRing: '#1E164E',
+  focusRing: '#213F9A',
 
   // Status text: AA on its own background and on 0.2 tints (also the ink of outlined/text buttons)
   textPending: '#005ABC',
@@ -45,32 +53,32 @@ const COLOR = {
   backgroundWarning: 'rgba(255, 149, 0, 0.08)',
 
   // Opacity scales: key = opacity in percent
-  yellow: {
-    default: '#FFD60A',
-    4: 'rgba(255, 214, 10, 0.04)',
-    8: 'rgba(255, 214, 10, 0.08)',
-    12: 'rgba(255, 214, 10, 0.12)',
-    16: 'rgba(255, 214, 10, 0.16)',
-    24: 'rgba(255, 214, 10, 0.24)',
-    32: 'rgba(255, 214, 10, 0.32)',
-    48: 'rgba(255, 214, 10, 0.48)',
-    64: 'rgba(255, 214, 10, 0.64)',
-    80: 'rgba(255, 214, 10, 0.8)',
-    100: 'rgba(255, 214, 10, 1)',
+  blue: {
+    default: '#213F9A',
+    4: 'rgba(33, 63, 154, 0.04)',
+    8: 'rgba(33, 63, 154, 0.08)',
+    12: 'rgba(33, 63, 154, 0.12)',
+    16: 'rgba(33, 63, 154, 0.16)',
+    24: 'rgba(33, 63, 154, 0.24)',
+    32: 'rgba(33, 63, 154, 0.32)',
+    48: 'rgba(33, 63, 154, 0.48)',
+    64: 'rgba(33, 63, 154, 0.64)',
+    80: 'rgba(33, 63, 154, 0.8)',
+    100: 'rgba(33, 63, 154, 1)',
   },
 
-  indigo: {
-    default: '#1E164E',
-    4: 'rgba(30, 22, 78, 0.04)',
-    8: 'rgba(30, 22, 78, 0.08)',
-    12: 'rgba(30, 22, 78, 0.12)',
-    16: 'rgba(30, 22, 78, 0.16)',
-    24: 'rgba(30, 22, 78, 0.24)',
-    32: 'rgba(30, 22, 78, 0.32)',
-    48: 'rgba(30, 22, 78, 0.48)',
-    64: 'rgba(30, 22, 78, 0.64)',
-    80: 'rgba(30, 22, 78, 0.8)',
-    100: 'rgba(30, 22, 78, 1)',
+  navy: {
+    default: '#00387A',
+    4: 'rgba(0, 56, 122, 0.04)',
+    8: 'rgba(0, 56, 122, 0.08)',
+    12: 'rgba(0, 56, 122, 0.12)',
+    16: 'rgba(0, 56, 122, 0.16)',
+    24: 'rgba(0, 56, 122, 0.24)',
+    32: 'rgba(0, 56, 122, 0.32)',
+    48: 'rgba(0, 56, 122, 0.48)',
+    64: 'rgba(0, 56, 122, 0.64)',
+    80: 'rgba(0, 56, 122, 0.8)',
+    100: 'rgba(0, 56, 122, 1)',
   },
 
   black: {
@@ -173,8 +181,8 @@ const COLOR = {
 };
 
 const TRANSPARENT_COLOR = {
-  primary: 'rgba(255, 214, 10, 0.16)',
-  secondary: 'rgba(30, 22, 78, 0.08)',
+  primary: 'rgba(33, 63, 154, 0.16)',
+  secondary: 'rgba(0, 56, 122, 0.08)',
   success: 'rgba(52, 199, 89, 0.12)',
   error: 'rgba(215, 0, 21, 0.12)',
   warning: 'rgba(255, 149, 0, 0.12)',
@@ -184,8 +192,8 @@ const TRANSPARENT_COLOR = {
 };
 
 const GRADIENT_COLOR = {
-  primary: 'linear-gradient(135deg, #FFDD31 0%, #FFD60A 100%)',
-  secondary: 'linear-gradient(135deg, #423B6A 0%, #1E164E 100%)',
+  primary: 'linear-gradient(135deg, #213F9A 0%, #1A327B 100%)',
+  secondary: 'linear-gradient(135deg, #29588F 0%, #00387A 100%)',
   success: 'linear-gradient(135deg, #54D074 0%, #34C759 100%)',
   error: 'linear-gradient(135deg, #D70015 0%, #AC0011 100%)',
   warning: 'linear-gradient(135deg, #FFA629 0%, #FF9500 100%)',
@@ -218,14 +226,14 @@ const LINEAR_COLOR = {
 
 const CONTAINED_BUTTON_COLOR = {
   primary: {
-    hover: '#FFDB27',
-    active: '#DBB809',
-    focus: '#DBB809',
+    hover: '#1E398B',
+    active: '#1C3581',
+    focus: '#1C3581',
   },
   secondary: {
-    hover: '#393263',
-    active: '#1A1343',
-    focus: '#1A1343',
+    hover: '#1F508A',
+    active: '#003069',
+    focus: '#003069',
   },
   success: {
     hover: '#4CCE6D',
@@ -256,14 +264,14 @@ const CONTAINED_BUTTON_COLOR = {
 
 const OUTLINED_BUTTON_COLOR = {
   primary: {
-    hover: 'rgba(30, 22, 78, 0.08)',
-    active: 'rgba(30, 22, 78, 0.2)',
-    focus: 'rgba(30, 22, 78, 0.2)',
+    hover: 'rgba(33, 63, 154, 0.08)',
+    active: 'rgba(33, 63, 154, 0.2)',
+    focus: 'rgba(33, 63, 154, 0.2)',
   },
   secondary: {
-    hover: 'rgba(30, 22, 78, 0.08)',
-    active: 'rgba(30, 22, 78, 0.2)',
-    focus: 'rgba(30, 22, 78, 0.2)',
+    hover: 'rgba(0, 56, 122, 0.08)',
+    active: 'rgba(0, 56, 122, 0.2)',
+    focus: 'rgba(0, 56, 122, 0.2)',
   },
   success: {
     hover: 'rgba(52, 199, 89, 0.08)',
@@ -294,14 +302,14 @@ const OUTLINED_BUTTON_COLOR = {
 
 const TEXT_BUTTON_COLOR = {
   primary: {
-    hover: 'rgba(30, 22, 78, 0.12)',
-    active: 'rgba(30, 22, 78, 0.2)',
-    focus: 'rgba(30, 22, 78, 0.2)',
+    hover: 'rgba(33, 63, 154, 0.12)',
+    active: 'rgba(33, 63, 154, 0.2)',
+    focus: 'rgba(33, 63, 154, 0.2)',
   },
   secondary: {
-    hover: 'rgba(30, 22, 78, 0.12)',
-    active: 'rgba(30, 22, 78, 0.2)',
-    focus: 'rgba(30, 22, 78, 0.2)',
+    hover: 'rgba(0, 56, 122, 0.12)',
+    active: 'rgba(0, 56, 122, 0.2)',
+    focus: 'rgba(0, 56, 122, 0.2)',
   },
   success: {
     hover: 'rgba(52, 199, 89, 0.12)',
@@ -332,14 +340,14 @@ const TEXT_BUTTON_COLOR = {
 
 const GRADIENT_BUTTON_COLOR = {
   primary: {
-    hover: 'linear-gradient(135deg, #FFE14A 0%, #FFDB27 100%)',
-    active: 'linear-gradient(135deg, #DBBE2A 0%, #DBB809 100%)',
-    focus: 'linear-gradient(135deg, #DBBE2A 0%, #DBB809 100%)',
+    hover: 'linear-gradient(135deg, #1E398B 0%, #172D6F 100%)',
+    active: 'linear-gradient(135deg, #1C3581 0%, #162A67 100%)',
+    focus: 'linear-gradient(135deg, #1C3581 0%, #162A67 100%)',
   },
   secondary: {
-    hover: 'linear-gradient(135deg, #4D4773 0%, #2C2459 100%)',
-    active: 'linear-gradient(135deg, #39335B 0%, #1A1343 100%)',
-    focus: 'linear-gradient(135deg, #39335B 0%, #1A1343 100%)',
+    hover: 'linear-gradient(135deg, #436C9C 0%, #0F4482 100%)',
+    active: 'linear-gradient(135deg, #234C7B 0%, #003069 100%)',
+    focus: 'linear-gradient(135deg, #234C7B 0%, #003069 100%)',
   },
   success: {
     hover: 'linear-gradient(135deg, #69D685 0%, #4CCE6D 100%)',

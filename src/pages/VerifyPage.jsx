@@ -1,49 +1,66 @@
 import { useEffect, useRef, useState } from 'react';
 import Section from '@/components/common/Section';
 import CertificateGuide from '@/components/verify/CertificateGuide';
-import DemoData from '@/components/verify/DemoData';
 import VerifyForm from '@/components/verify/VerifyForm';
 import VerifyResult from '@/components/verify/VerifyResult';
+import { useTurnstile } from '@/hooks/useTurnstile';
 import { verifyCertificate } from '@/services/certificates';
 
-const EMPTY = { code: '', name: '' };
-
 function VerifyPage() {
-  const [values, setValues] = useState(EMPTY);
+  const [code, setCode] = useState('');
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const codeRef = useRef(null);
-  const nameRef = useRef(null);
   const resultHeadingRef = useRef(null);
+  const captcha = useTurnstile();
 
   // Move keyboard and screen-reader focus to the outcome (it is below the fold on phones).
   useEffect(() => {
     if (result) resultHeadingRef.current?.focus();
   }, [result]);
 
-  const handleChange = (next) => {
-    setValues(next);
+  const handleChange = (nextCode) => {
+    setCode(nextCode);
     setErrors({});
     setResult(null);
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const nextErrors = {
-      ...(!values.code.trim() && { code: 'Nhập mã số in trên giấy khen.' }),
-      ...(!values.name.trim() && { name: 'Nhập họ và tên thí sinh.' }),
-    };
-    setErrors(nextErrors);
-    if (nextErrors.code) return codeRef.current?.focus();
-    if (nextErrors.name) return nameRef.current?.focus();
+    if (!code.trim()) {
+      setErrors({ code: 'Vui lòng nhập mã chứng chỉ.' });
+      setResult(null);
+      codeRef.current?.focus();
+      return;
+    }
 
+    setErrors({});
     setLoading(true);
     setResult(null);
     try {
-      setResult(await verifyCertificate(values));
+      const outcome = await verifyCertificate({ code, captchaToken: captcha.token });
+      if (outcome.status === 'invalid') {
+        const codeError = outcome.fieldErrors?.code;
+        if (codeError) {
+          setErrors({ code: codeError });
+          codeRef.current?.focus();
+        } else if (outcome.message.toLowerCase().includes('captcha')) {
+          if (captcha.enabled) setErrors({ captcha: outcome.message });
+          else setResult(outcome);
+        } else if (outcome.message.toLowerCase().includes('mã chứng chỉ')) {
+          setErrors({ code: outcome.message });
+          codeRef.current?.focus();
+        } else {
+          setResult(outcome);
+        }
+      } else {
+        setResult(outcome);
+      }
     } finally {
       setLoading(false);
+      // Turnstile tokens are single use: always reset after every attempt.
+      captcha.reset();
     }
   };
 
@@ -54,19 +71,19 @@ function VerifyPage() {
           <p className="text-overline text-muted-foreground uppercase">ASMO · Xác thực giấy khen</p>
           <h1 className="text-brand-dark">Tra cứu giấy khen</h1>
           <p className="text-body1 text-muted-foreground">
-            Nhập mã số in trên giấy khen và họ tên thí sinh để kiểm tra giấy khen có phải do ASMO
-            cấp hay không.
+            Nhập mã số in trên giấy khen để kiểm tra giấy khen có phải do ban tổ chức ASMO cấp hay
+            không.
           </p>
         </div>
 
         <VerifyForm
-          values={values}
+          code={code}
           errors={errors}
           loading={loading}
+          captcha={captcha}
           onChange={handleChange}
           onSubmit={handleSubmit}
           codeRef={codeRef}
-          nameRef={nameRef}
         />
 
         {result && <VerifyResult result={result} headingRef={resultHeadingRef} />}
@@ -74,7 +91,6 @@ function VerifyPage() {
 
       <div className="flex flex-col gap-6">
         <CertificateGuide />
-        <DemoData onPick={handleChange} />
       </div>
     </Section>
   );

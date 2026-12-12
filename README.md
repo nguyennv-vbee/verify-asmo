@@ -15,9 +15,17 @@ Vite + React (JavaScript) + Tailwind CSS v4 + shadcn/ui (Radix).
 
 ## Trang tra cứu giấy khen
 
-Trang chủ (`/`) là trang tra cứu: nhập **mã số in trên giấy khen** và **họ tên thí sinh**, phải gõ đúng từng ký tự (chữ hoa/thường, dấu tiếng Việt, gạch nối).
+Trang chủ (`/`) xác minh giấy khen qua API thật `POST /api/public/verify` của hệ thống `certification` (xem hợp đồng tại `certification/docs/API_XAC_MINH_CHUNG_CHI.md`).
 
-**Chưa có backend.** Tra cứu chạy trong trình duyệt với dữ liệu giả ở `src/services/certificates.js`. Khi có API thật, thay phần thân `verifyCertificate()` và xóa `DEMO_CERTIFICATES` cùng khối "Dữ liệu demo" (`src/components/verify/DemoData.jsx`).
+### Biến môi trường
+
+Sao chép `.env.example` sang `.env.local` khi chạy local:
+
+| Biến | Ý nghĩa |
+|---|---|
+| `API_URL` | Địa chỉ API ở máy dev để Vite proxy `/api` (mặc định `http://localhost:4000`) |
+| `VITE_API_URL` | Tên miền web của hệ thống `certification` ở production (vd `https://ketqua.<tên-miền>`). Để trống ở dev để dùng proxy `/api` |
+| `VITE_TURNSTILE_SITE_KEY` | Site key Cloudflare Turnstile dùng chung với API `certification`. Để trống nếu API dev chạy `CAPTCHA_ENABLED=false` |
 
 Hồ sơ thiết kế nằm ở `design/` (quy tắc dùng style, danh sách component, review, ảnh chụp).
 
@@ -40,7 +48,7 @@ src/
   routes/            Cấu hình react-router
   constants/         Hằng số (ROUTES…)
   hooks/             Custom hooks
-  services/          Gọi API (hiện là dữ liệu demo)
+  services/          Gọi API xác minh chứng chỉ (`/api/public/verify`)
   lib/utils.js       cn(): gộp class, đã biết các thang tùy chỉnh của theme
   assets/            Ảnh, icon
 scripts/             Sinh theme.css và kiểm tra style
