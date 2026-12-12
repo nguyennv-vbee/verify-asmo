@@ -4,7 +4,7 @@ Giá trị nằm ở `src/styles/` (`color.js`, `config.js`, `theme.js`); file n
 Thư viện UI: shadcn/ui (Radix) + Tailwind v4. Class Tailwind sinh từ `theme.js` qua `src/styles/theme.css`.
 
 ## 1. Định hướng thẩm mỹ
-- Đáng tin, rõ ràng, trang trọng, gọn, ấm.
+- Đáng tin, rõ ràng, trang trọng, gọn, mát.
 - Người dùng: phụ huynh, nhà trường, đơn vị tuyển sinh cần kiểm tra một giấy khen. Họ vào trang để làm một việc và cần câu trả lời dứt khoát.
 - Điều CẤM:
   - Bắt chước giao diện trang tham chiếu (JHU). Chỉ học cách tra cứu của họ.
@@ -16,17 +16,22 @@ Thư viện UI: shadcn/ui (Radix) + Tailwind v4. Class Tailwind sinh từ `theme
 ## 2. Màu sắc
 - Nền trang `COLOR.background`; bề mặt (thẻ, header, footer) `COLOR.white`.
 - Chữ chính `COLOR.text`; chữ phụ `COLOR.subText`; tiêu đề trang `COLOR.secondary` (class `text-brand-dark`).
-- `COLOR.primary` (vàng) chỉ dùng cho nút hành động chính và điểm đánh dấu mã số; chữ trên nền vàng là `COLOR.secondary`.
+- Hai màu đặc trưng: trắng (`COLOR.white`) và xanh (`COLOR.primary`). Không dùng màu vàng.
+- `COLOR.primary` (xanh) chỉ dùng cho nút hành động chính và điểm đánh dấu mã số; chữ trên nền xanh là `COLOR.white`.
+- Dải xanh phụ `COLOR.blueLightest` → `COLOR.blueDarkest` (sáng nhất tới tối nhất) dành cho hình minh họa và đồ họa thương hiệu; không dùng làm màu chữ thân bài hay màu nút. `COLOR.blueLightest`, `blueBright`, `blueMedium` không đủ tương phản để đặt chữ trắng lên.
+- Chữ trên nút `success` và `warning` là `COLOR.text`.
 - Kết quả tra cứu dùng `LINEAR_COLOR`: `success` = hợp lệ, `error` = không tìm thấy, `warning` = đã thu hồi, `info` = ghi chú demo. Nền `*.background`, viền `*.linear`, tiêu đề và icon `*.text`, nội dung `COLOR.text`.
-- Tỉ lệ: khoảng 80% nền trung tính, 15% chữ và indigo, 5% vàng.
+- Tỉ lệ: khoảng 80% nền trắng và trung tính, 15% chữ và xanh đậm (`COLOR.secondary`), 5% xanh `COLOR.primary`.
 - Cặp đã kiểm tra contrast (WCAG AA cần ≥ 4.5):
 
 | Chữ | Nền | Tỉ lệ |
 |---|---|---|
 | `COLOR.text` | `COLOR.background` | 14.62 |
-| `COLOR.secondary` | `COLOR.background` | 15.45 |
+| `COLOR.secondary` | `COLOR.background` | 10.71 |
 | `COLOR.subText` | `COLOR.background` / `COLOR.white` | 4.88 / 5.18 |
-| `COLOR.secondary` | `COLOR.primary` | 11.62 |
+| `COLOR.white` | `COLOR.primary` | 9.37 |
+| `COLOR.secondary` | `COLOR.primary40` (mục menu đang chọn) | 5.40 |
+| `COLOR.text` | `COLOR.success` / `COLOR.warning` | 5.21 / 5.25 |
 | `COLOR.lightText` (placeholder) | `COLOR.white` | 4.88 |
 | `COLOR.textRejected` | `COLOR.white` | 7.06 |
 | `LINEAR_COLOR.success.text` | `LINEAR_COLOR.success.background` | 5.09 |

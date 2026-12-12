@@ -1,6 +1,4 @@
-import { DEMO_CERTIFICATES } from '@/services/certificates';
-
-const SAMPLE_CODE = DEMO_CERTIFICATES[0].code;
+const SAMPLE_CODE = 'AS26-482-907';
 
 /** Shows where the code is printed. The drawing is decorative; the caption carries the information. */
 function CertificateGuide() {

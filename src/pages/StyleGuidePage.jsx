@@ -35,6 +35,12 @@ const SWATCHES = [
   'info',
   'dark',
   'focusRing',
+  'blueLightest',
+  'blueBright',
+  'blueMedium',
+  'blueMid',
+  'blueDark',
+  'blueDarkest',
 ];
 
 const BUTTON_COLORS = ['primary', 'secondary', 'success', 'error', 'warning', 'info', 'dark'];

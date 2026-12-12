@@ -7,31 +7,31 @@
   --card-foreground: #242424;
   --popover: #FFFFFF;
   --popover-foreground: #242424;
-  --primary: #FFD60A;
-  --primary-foreground: #1E164E;
-  --primary-hover: #FFDB27;
-  --secondary: rgba(30, 22, 78, 0.08);
-  --secondary-foreground: #1E164E;
-  --brand-dark: #1E164E;
+  --primary: #213F9A;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #1E398B;
+  --secondary: rgba(0, 56, 122, 0.08);
+  --secondary-foreground: #00387A;
+  --brand-dark: #00387A;
   --brand-dark-foreground: #FFFFFF;
   --muted: #F4F5F7;
   --muted-foreground: #6E6B7B;
   --light-text: #71707A;
-  --accent: rgba(30, 22, 78, 0.08);
-  --accent-foreground: #1E164E;
+  --accent: rgba(0, 56, 122, 0.08);
+  --accent-foreground: #00387A;
   --destructive: #D70015;
   --destructive-foreground: #FFFFFF;
   --success: #34C759;
-  --success-foreground: #1E164E;
+  --success-foreground: #242424;
   --warning: #FF9500;
-  --warning-foreground: #1E164E;
+  --warning-foreground: #242424;
   --info: #0066D6;
   --info-foreground: #FFFFFF;
   --border: #8A8799;
   --border-strong: #5F5C6E;
   --divider: #E9ECEF;
   --input: #8A8799;
-  --ring: #1E164E;
+  --ring: #213F9A;
   --disabled-bg: rgba(0, 0, 0, 0.08);
   --disabled-fg: rgba(0, 0, 0, 0.48);
   --disabled-border: rgba(0, 0, 0, 0.16);
@@ -48,8 +48,8 @@
   --warning-subtle: rgba(255, 149, 0, 0.08);
   --warning-border: rgba(255, 149, 0, 0.16);
   --menu-item-hover: rgba(75, 75, 75, 0.08);
-  --menu-item-selected: rgba(255, 214, 10, 0.4);
-  --menu-item-selected-foreground: #1E164E;
+  --menu-item-selected: rgba(33, 63, 154, 0.4);
+  --menu-item-selected-foreground: #00387A;
   --radius: 8px;
   --header-height: 64px;
   --sidebar-width: 260px;
@@ -261,46 +261,46 @@
 /* Button colour sets, consumed by src/components/ui/button.jsx */
 @layer components {
   .btn-color-primary {
-    --btn-main: #FFD60A;
-    --btn-on-main: #1E164E;
-    --btn-ink: #1E164E;
-    --btn-gradient: linear-gradient(135deg, #FFDD31 0%, #FFD60A 100%);
-    --btn-contained-hover: #FFDB27;
-    --btn-contained-active: #DBB809;
-    --btn-contained-focus: #DBB809;
-    --btn-outlined-hover: rgba(30, 22, 78, 0.08);
-    --btn-outlined-active: rgba(30, 22, 78, 0.2);
-    --btn-outlined-focus: rgba(30, 22, 78, 0.2);
-    --btn-text-hover: rgba(30, 22, 78, 0.12);
-    --btn-text-active: rgba(30, 22, 78, 0.2);
-    --btn-text-focus: rgba(30, 22, 78, 0.2);
-    --btn-gradient-hover: linear-gradient(135deg, #FFE14A 0%, #FFDB27 100%);
-    --btn-gradient-active: linear-gradient(135deg, #DBBE2A 0%, #DBB809 100%);
-    --btn-gradient-focus: linear-gradient(135deg, #DBBE2A 0%, #DBB809 100%);
+    --btn-main: #213F9A;
+    --btn-on-main: #FFFFFF;
+    --btn-ink: #213F9A;
+    --btn-gradient: linear-gradient(135deg, #213F9A 0%, #1A327B 100%);
+    --btn-contained-hover: #1E398B;
+    --btn-contained-active: #1C3581;
+    --btn-contained-focus: #1C3581;
+    --btn-outlined-hover: rgba(33, 63, 154, 0.08);
+    --btn-outlined-active: rgba(33, 63, 154, 0.2);
+    --btn-outlined-focus: rgba(33, 63, 154, 0.2);
+    --btn-text-hover: rgba(33, 63, 154, 0.12);
+    --btn-text-active: rgba(33, 63, 154, 0.2);
+    --btn-text-focus: rgba(33, 63, 154, 0.2);
+    --btn-gradient-hover: linear-gradient(135deg, #1E398B 0%, #172D6F 100%);
+    --btn-gradient-active: linear-gradient(135deg, #1C3581 0%, #162A67 100%);
+    --btn-gradient-focus: linear-gradient(135deg, #1C3581 0%, #162A67 100%);
   }
 
   .btn-color-secondary {
-    --btn-main: #1E164E;
+    --btn-main: #00387A;
     --btn-on-main: #FFFFFF;
-    --btn-ink: #1E164E;
-    --btn-gradient: linear-gradient(135deg, #423B6A 0%, #1E164E 100%);
-    --btn-contained-hover: #393263;
-    --btn-contained-active: #1A1343;
-    --btn-contained-focus: #1A1343;
-    --btn-outlined-hover: rgba(30, 22, 78, 0.08);
-    --btn-outlined-active: rgba(30, 22, 78, 0.2);
-    --btn-outlined-focus: rgba(30, 22, 78, 0.2);
-    --btn-text-hover: rgba(30, 22, 78, 0.12);
-    --btn-text-active: rgba(30, 22, 78, 0.2);
-    --btn-text-focus: rgba(30, 22, 78, 0.2);
-    --btn-gradient-hover: linear-gradient(135deg, #4D4773 0%, #2C2459 100%);
-    --btn-gradient-active: linear-gradient(135deg, #39335B 0%, #1A1343 100%);
-    --btn-gradient-focus: linear-gradient(135deg, #39335B 0%, #1A1343 100%);
+    --btn-ink: #00387A;
+    --btn-gradient: linear-gradient(135deg, #29588F 0%, #00387A 100%);
+    --btn-contained-hover: #1F508A;
+    --btn-contained-active: #003069;
+    --btn-contained-focus: #003069;
+    --btn-outlined-hover: rgba(0, 56, 122, 0.08);
+    --btn-outlined-active: rgba(0, 56, 122, 0.2);
+    --btn-outlined-focus: rgba(0, 56, 122, 0.2);
+    --btn-text-hover: rgba(0, 56, 122, 0.12);
+    --btn-text-active: rgba(0, 56, 122, 0.2);
+    --btn-text-focus: rgba(0, 56, 122, 0.2);
+    --btn-gradient-hover: linear-gradient(135deg, #436C9C 0%, #0F4482 100%);
+    --btn-gradient-active: linear-gradient(135deg, #234C7B 0%, #003069 100%);
+    --btn-gradient-focus: linear-gradient(135deg, #234C7B 0%, #003069 100%);
   }
 
   .btn-color-success {
     --btn-main: #34C759;
-    --btn-on-main: #1E164E;
+    --btn-on-main: #242424;
     --btn-ink: #1F7535;
     --btn-gradient: linear-gradient(135deg, #54D074 0%, #34C759 100%);
     --btn-contained-hover: #4CCE6D;
@@ -338,7 +338,7 @@
 
   .btn-color-warning {
     --btn-main: #FF9500;
-    --btn-on-main: #1E164E;
+    --btn-on-main: #242424;
     --btn-ink: #945600;
     --btn-gradient: linear-gradient(135deg, #FFA629 0%, #FF9500 100%);
     --btn-contained-hover: #FFA21F;
